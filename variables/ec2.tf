@@ -5,7 +5,7 @@ resource " aws_instance"  "terraform" {
     tags = var.ec2_tags
 }
 
-  resource "aws_security_group"  "allow_all" {
+  resource "aws_security_group" ""
      name = "allow-all"
      
      egress {
