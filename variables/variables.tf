@@ -1,35 +1,44 @@
-resource "aws_instance" "terraform" {
-    ami = "var.ami_id"
-    instance_type = =var.instance_type
-    vpc_security_group_ids = [aws_security_group.allow_all.id]
-    tags = {
-        Name = "terraform"
-    } Terrafoem = = "true"
+variable  "ami_id" {
+    type = string
+    default   = "ami-"
 }
 
-
-resource  "aws_security_group" "allow_all" {
-   name = "allow-all"
-
-egress {
-    from_port   = 0 # from port 0 to  to port 0 means all ports
-    to_port    = 0
-    protocol   = "-1"  # -1 means all protocols
-    cidr_blocks  = ["0.0.0.0/0"] # internet
+variable "instance-type" {
+    type = string
+    default = "t3.micro"
 }
 
-ingress {
-    from_port     = 0 # from por 0 to to port 0 means all ports
-    to_port       = 0
-    protocol      = "-1" # means all protocols
-    cidr_blocks   = ["0.0.0.0/0"] # internet
+variable "ec2_tags" {
+    type = map
+    default =  {
+        Name = "terraform-demo"
+        Terraform = "true"
+        Project = "joindevops"
+        Environment = "dev"
+
+    }
+}
+variable "sg_name" {
+    type = string
+    default = "allow-all"
+    # optional to inform default security name
+    description = "Security Group Name to atatch to EC2 instance"
+
 }
 
-tags = {
-    Name = "allow-all"
-}
+variable "cidr" {
+    type = list
+    default = [0.0.0.0/0"]
+    }
+  }  
 
-}
+
+
+    
+
+
+  
+
 
 
 
